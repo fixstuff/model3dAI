@@ -75,6 +75,7 @@ def _color(c, alpha=1.0):
 
 
 def _bbox_world(objs):
+    bpy.context.view_layer.update()  # a moved object's matrix_world is stale until this runs
     pts = [o.matrix_world @ Vector(c) for o in objs if o.type in ("MESH", "FONT") for c in o.bound_box]
     if not pts:
         raise ToolError("no mesh objects")
@@ -192,6 +193,7 @@ def t_setobj(a):
             o.scale = _vec(a["scale"], "scale")
         if a.get("hide") is not None:
             o.hide_render = o.hide_viewport = bool(a["hide"])
+    bpy.context.view_layer.update()  # matrix_world is stale until the depsgraph runs
     return {"objects": len(objs)}
 
 

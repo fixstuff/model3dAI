@@ -1,0 +1,2869 @@
+{
+ "source": "Parasolid XT Format Reference, Oct 2006",
+ "types": {
+  "10": {
+   "name": "ASSEMBLY",
+   "fields": [
+    {
+     "name": "highest_node_id",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "attributes_groups",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "attribute_chains",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "list",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "surface",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "curve",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "point",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "key",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "res_size",
+     "code": "f",
+     "n": 0
+    },
+    {
+     "name": "res_linear",
+     "code": "f",
+     "n": 0
+    },
+    {
+     "name": "ref_instance",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "state",
+     "code": "u",
+     "n": 0
+    },
+    {
+     "name": "owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "type",
+     "code": "u",
+     "n": 0
+    },
+    {
+     "name": "sub_instance",
+     "code": "p",
+     "n": 0
+    }
+   ]
+  },
+  "11": {
+   "name": "INSTANCE",
+   "fields": [
+    {
+     "name": "node_id",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "attributes_groups",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "type",
+     "code": "u",
+     "n": 0
+    },
+    {
+     "name": "part",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "transform",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "assembly",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next_in_part",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "prev_in_part",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next_of_part",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "prev_of_part",
+     "code": "p",
+     "n": 0
+    }
+   ]
+  },
+  "12": {
+   "name": "BODY",
+   "fields": [
+    {
+     "name": "highest_node_id",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "attributes_groups",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "attribute_chains",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "surface",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "curve",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "point",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "key",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "res_size",
+     "code": "f",
+     "n": 0
+    },
+    {
+     "name": "res_linear",
+     "code": "f",
+     "n": 0
+    },
+    {
+     "name": "ref_instance",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "state",
+     "code": "u",
+     "n": 0
+    },
+    {
+     "name": "owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "body_type",
+     "code": "u",
+     "n": 0
+    },
+    {
+     "name": "nom_geom_state",
+     "code": "u",
+     "n": 0
+    },
+    {
+     "name": "shell",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "boundary_surface",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "boundary_curve",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "boundary_point",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "region",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "edge",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "vertex",
+     "code": "p",
+     "n": 0
+    }
+   ]
+  },
+  "13": {
+   "name": "SHELL",
+   "fields": [
+    {
+     "name": "node_id",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "attributes_groups",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "body",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "face",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "edge",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "vertex",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "region",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "front_face",
+     "code": "p",
+     "n": 0
+    }
+   ]
+  },
+  "14": {
+   "name": "FACE",
+   "fields": [
+    {
+     "name": "node_id",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "attributes_groups",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "tolerance",
+     "code": "f",
+     "n": 0
+    },
+    {
+     "name": "next",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "loop",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "shell",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "surface",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "sense",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "next_on_surface",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous_on_surface",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next_front",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous_front",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "front_shell",
+     "code": "p",
+     "n": 0
+    }
+   ]
+  },
+  "15": {
+   "name": "LOOP",
+   "fields": [
+    {
+     "name": "node_id",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "attributes_groups",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "fin",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "face",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next",
+     "code": "p",
+     "n": 0
+    }
+   ]
+  },
+  "16": {
+   "name": "EDGE",
+   "fields": [
+    {
+     "name": "node_id",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "attributes_groups",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "tolerance",
+     "code": "f",
+     "n": 0
+    },
+    {
+     "name": "fin",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "curve",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next_on_curve",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous_on_curve",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "owner",
+     "code": "p",
+     "n": 0
+    }
+   ]
+  },
+  "17": {
+   "name": "FIN",
+   "fields": [
+    {
+     "name": "attributes_groups",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "loop",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "forward",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "backward",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "vertex",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "other",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "edge",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "curve",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next_at_vx",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "sense",
+     "code": "c",
+     "n": 0
+    }
+   ]
+  },
+  "18": {
+   "name": "VERTEX",
+   "fields": [
+    {
+     "name": "node_id",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "attributes_groups",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "fin",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "point",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "tolerance",
+     "code": "f",
+     "n": 0
+    },
+    {
+     "name": "owner",
+     "code": "p",
+     "n": 0
+    }
+   ]
+  },
+  "19": {
+   "name": "REGION",
+   "fields": [
+    {
+     "name": "node_id",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "attributes_groups",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "body",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "shell",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "type",
+     "code": "c",
+     "n": 0
+    }
+   ]
+  },
+  "29": {
+   "name": "POINT",
+   "fields": [
+    {
+     "name": "node_id",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "attributes_groups",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "pvec",
+     "code": "v",
+     "n": 0
+    }
+   ]
+  },
+  "30": {
+   "name": "LINE",
+   "fields": [
+    {
+     "name": "node_id",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "attributes_groups",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "sense",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "pvec",
+     "code": "v",
+     "n": 0
+    },
+    {
+     "name": "direction",
+     "code": "v",
+     "n": 0
+    }
+   ]
+  },
+  "31": {
+   "name": "CIRCLE",
+   "fields": [
+    {
+     "name": "node_id",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "attributes_groups",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "geometric_owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "sense",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "centre",
+     "code": "v",
+     "n": 0
+    },
+    {
+     "name": "normal",
+     "code": "v",
+     "n": 0
+    },
+    {
+     "name": "x_axis",
+     "code": "v",
+     "n": 0
+    },
+    {
+     "name": "radius",
+     "code": "f",
+     "n": 0
+    }
+   ]
+  },
+  "32": {
+   "name": "ELLIPSE",
+   "fields": [
+    {
+     "name": "node_id",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "attributes_groups",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "geometric_owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "centre",
+     "code": "v",
+     "n": 0
+    },
+    {
+     "name": "normal",
+     "code": "v",
+     "n": 0
+    },
+    {
+     "name": "x_axis",
+     "code": "v",
+     "n": 0
+    },
+    {
+     "name": "major_radius",
+     "code": "f",
+     "n": 0
+    },
+    {
+     "name": "minor_radius",
+     "code": "f",
+     "n": 0
+    }
+   ]
+  },
+  "38": {
+   "name": "INTERSECTION",
+   "fields": [
+    {
+     "name": "node_id",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "attributes_groups",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "geometric_owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "sense",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "surface",
+     "code": "p",
+     "n": 2
+    },
+    {
+     "name": "chart",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "start",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "end",
+     "code": "p",
+     "n": 0
+    }
+   ]
+  },
+  "40": {
+   "name": "CHART",
+   "fields": [
+    {
+     "name": "Base_parameter",
+     "code": "f",
+     "n": 0
+    },
+    {
+     "name": "Base_scale",
+     "code": "f",
+     "n": 0
+    },
+    {
+     "name": "Chart_count",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "Chordal_error",
+     "code": "f",
+     "n": 0
+    },
+    {
+     "name": "Angular_error",
+     "code": "f",
+     "n": 0
+    },
+    {
+     "name": "Parameter_error",
+     "code": "f",
+     "n": 2
+    },
+    {
+     "name": "Hvec",
+     "code": "h",
+     "n": -1
+    }
+   ]
+  },
+  "41": {
+   "name": "LIMIT",
+   "fields": [
+    {
+     "name": "type",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "hvec",
+     "code": "h",
+     "n": -1
+    }
+   ]
+  },
+  "45": {
+   "name": "BSPLINE_VERTICES",
+   "fields": [
+    {
+     "name": "vertices",
+     "code": "f",
+     "n": -1
+    }
+   ]
+  },
+  "50": {
+   "name": "PLANE",
+   "fields": [
+    {
+     "name": "node_id",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "attributes_groups",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "geometric_owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "sense",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "pvec",
+     "code": "v",
+     "n": 0
+    },
+    {
+     "name": "normal",
+     "code": "v",
+     "n": 0
+    },
+    {
+     "name": "x_axis",
+     "code": "v",
+     "n": 0
+    }
+   ]
+  },
+  "51": {
+   "name": "CYLINDER",
+   "fields": [
+    {
+     "name": "node_id",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "attributes_groups",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "geometric_owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "sense",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "pvec",
+     "code": "v",
+     "n": 0
+    },
+    {
+     "name": "axis",
+     "code": "v",
+     "n": 0
+    },
+    {
+     "name": "radius",
+     "code": "f",
+     "n": 0
+    },
+    {
+     "name": "x_axis",
+     "code": "v",
+     "n": 0
+    }
+   ]
+  },
+  "52": {
+   "name": "CONE",
+   "fields": [
+    {
+     "name": "node_id",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "attributes_groups",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "geometric_owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "sense",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "pvec",
+     "code": "v",
+     "n": 0
+    },
+    {
+     "name": "axis",
+     "code": "v",
+     "n": 0
+    },
+    {
+     "name": "radius",
+     "code": "f",
+     "n": 0
+    },
+    {
+     "name": "sin_half_angle",
+     "code": "f",
+     "n": 0
+    },
+    {
+     "name": "cos_half_angle",
+     "code": "f",
+     "n": 0
+    },
+    {
+     "name": "x_axis",
+     "code": "v",
+     "n": 0
+    }
+   ]
+  },
+  "53": {
+   "name": "SPHERE",
+   "fields": [
+    {
+     "name": "node_id",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "attributes_groups",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "geometric_owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "sense",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "centre",
+     "code": "v",
+     "n": 0
+    },
+    {
+     "name": "radius",
+     "code": "f",
+     "n": 0
+    },
+    {
+     "name": "axis",
+     "code": "v",
+     "n": 0
+    },
+    {
+     "name": "x_axis",
+     "code": "v",
+     "n": 0
+    }
+   ]
+  },
+  "54": {
+   "name": "TORUS",
+   "fields": [
+    {
+     "name": "node_id",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "attributes_groups",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "geometric_owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "sense",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "centre",
+     "code": "v",
+     "n": 0
+    },
+    {
+     "name": "axis",
+     "code": "v",
+     "n": 0
+    },
+    {
+     "name": "major_radius",
+     "code": "f",
+     "n": 0
+    },
+    {
+     "name": "minor_radius",
+     "code": "f",
+     "n": 0
+    },
+    {
+     "name": "x_axis",
+     "code": "v",
+     "n": 0
+    }
+   ]
+  },
+  "56": {
+   "name": "BLENDED_EDGE",
+   "fields": [
+    {
+     "name": "node_id",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "attributes_groups",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "geometric_owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "sense",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "blend_type",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "surface",
+     "code": "p",
+     "n": 2
+    },
+    {
+     "name": "spine",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "range",
+     "code": "f",
+     "n": 2
+    },
+    {
+     "name": "thumb_weight",
+     "code": "f",
+     "n": 2
+    },
+    {
+     "name": "boundary",
+     "code": "p",
+     "n": 2
+    },
+    {
+     "name": "start",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "end",
+     "code": "p",
+     "n": 0
+    }
+   ]
+  },
+  "59": {
+   "name": "BLEND_BOUND",
+   "fields": [
+    {
+     "name": "node_id",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "attributes_groups",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "geometric_owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "sense",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "boundary",
+     "code": "n",
+     "n": 0
+    },
+    {
+     "name": "blend",
+     "code": "p",
+     "n": 0
+    }
+   ]
+  },
+  "60": {
+   "name": "OFFSET_SURF",
+   "fields": [
+    {
+     "name": "node_id",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "attributes_groups",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "geometric_owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "sense",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "check",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "true_offset",
+     "code": "l",
+     "n": 0
+    },
+    {
+     "name": "surface",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "offset",
+     "code": "f",
+     "n": 0
+    },
+    {
+     "name": "scale",
+     "code": "f",
+     "n": 0
+    }
+   ]
+  },
+  "67": {
+   "name": "SWEPT_SURF",
+   "fields": [
+    {
+     "name": "node_id",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "attributes_groups",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "geometric_owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "sense",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "section",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "sweep",
+     "code": "v",
+     "n": 0
+    },
+    {
+     "name": "scale",
+     "code": "f",
+     "n": 0
+    }
+   ]
+  },
+  "68": {
+   "name": "SPUN_SURF",
+   "fields": [
+    {
+     "name": "node_id",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "attributes_groups",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "geometric_owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "sense",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "profile",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "base",
+     "code": "v",
+     "n": 0
+    },
+    {
+     "name": "axis",
+     "code": "v",
+     "n": 0
+    },
+    {
+     "name": "start",
+     "code": "v",
+     "n": 0
+    },
+    {
+     "name": "end",
+     "code": "v",
+     "n": 0
+    },
+    {
+     "name": "start_param",
+     "code": "f",
+     "n": 0
+    },
+    {
+     "name": "end_param",
+     "code": "f",
+     "n": 0
+    },
+    {
+     "name": "x_axis",
+     "code": "v",
+     "n": 0
+    },
+    {
+     "name": "scale",
+     "code": "f",
+     "n": 0
+    }
+   ]
+  },
+  "70": {
+   "name": "LIST",
+   "fields": [
+    {
+     "name": "node_id",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "list_type",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "list_length",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "block_length",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "size_of_entry",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "list_block",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "finger_block",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "finger_index",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "notransmit",
+     "code": "l",
+     "n": 0
+    }
+   ]
+  },
+  "74": {
+   "name": "POINTER_LIS_BLOCK",
+   "fields": [
+    {
+     "name": "n_entries",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "next_block",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "entries",
+     "code": "p",
+     "n": -1
+    }
+   ]
+  },
+  "79": {
+   "name": "ATT_DEF_ID",
+   "fields": [
+    {
+     "name": "String",
+     "code": "c",
+     "n": -1
+    }
+   ]
+  },
+  "80": {
+   "name": "ATTRIB_DEF",
+   "fields": [
+    {
+     "name": "next",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "identifier",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "type_id",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "actions",
+     "code": "u",
+     "n": 8
+    },
+    {
+     "name": "field_names",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "legal_owners",
+     "code": "l",
+     "n": 14
+    },
+    {
+     "name": "fields",
+     "code": "u",
+     "n": -1
+    }
+   ]
+  },
+  "81": {
+   "name": "ATTRIBUTE",
+   "fields": [
+    {
+     "name": "node_id",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "definition",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next_of_type",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous_of_type",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "fields",
+     "code": "p",
+     "n": -1
+    }
+   ]
+  },
+  "82": {
+   "name": "INT_VALUES",
+   "fields": [
+    {
+     "name": "values",
+     "code": "d",
+     "n": -1
+    }
+   ]
+  },
+  "83": {
+   "name": "REAL_VALUES",
+   "fields": [
+    {
+     "name": "values",
+     "code": "f",
+     "n": -1
+    }
+   ]
+  },
+  "84": {
+   "name": "CHAR_VALUES",
+   "fields": [
+    {
+     "name": "values",
+     "code": "c",
+     "n": -1
+    }
+   ]
+  },
+  "85": {
+   "name": "POINT_VALUES",
+   "fields": [
+    {
+     "name": "values",
+     "code": "v",
+     "n": -1
+    }
+   ]
+  },
+  "86": {
+   "name": "VECTOR_VALUES",
+   "fields": [
+    {
+     "name": "values",
+     "code": "v",
+     "n": -1
+    }
+   ]
+  },
+  "87": {
+   "name": "AXIS_VALUES",
+   "fields": [
+    {
+     "name": "values",
+     "code": "v",
+     "n": -1
+    }
+   ]
+  },
+  "88": {
+   "name": "TAG_VALUES",
+   "fields": [
+    {
+     "name": "values",
+     "code": "t",
+     "n": -1
+    }
+   ]
+  },
+  "89": {
+   "name": "DIRECTION_VALUES",
+   "fields": [
+    {
+     "name": "values",
+     "code": "v",
+     "n": -1
+    }
+   ]
+  },
+  "90": {
+   "name": "GROUP",
+   "fields": [
+    {
+     "name": "node_id",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "attributes_groups",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "type",
+     "code": "u",
+     "n": 0
+    },
+    {
+     "name": "first_member",
+     "code": "p",
+     "n": 0
+    }
+   ]
+  },
+  "91": {
+   "name": "MEMBER_OF_GROUP",
+   "fields": [
+    {
+     "name": "dummy_node_id",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "owning_group",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next_member",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous_member",
+     "code": "p",
+     "n": 0
+    }
+   ]
+  },
+  "98": {
+   "name": "UNICODE_VALUES",
+   "fields": [
+    {
+     "name": "values",
+     "code": "w",
+     "n": -1
+    }
+   ]
+  },
+  "99": {
+   "name": "FIELD_NAMES",
+   "fields": null
+  },
+  "100": {
+   "name": "TRANSFORM",
+   "fields": [
+    {
+     "name": "node_id",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "translation_vector",
+     "code": "v",
+     "n": 0
+    },
+    {
+     "name": "scale",
+     "code": "f",
+     "n": 0
+    },
+    {
+     "name": "flag",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "perspective_vector",
+     "code": "v",
+     "n": 0
+    }
+   ]
+  },
+  "101": {
+   "name": "WORLD",
+   "fields": [
+    {
+     "name": "assembly",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "attribute",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "body",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "transform",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "surface",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "curve",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "point",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "alive",
+     "code": "l",
+     "n": 0
+    },
+    {
+     "name": "attrib_def",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "highest_id",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "current_id",
+     "code": "d",
+     "n": 0
+    }
+   ]
+  },
+  "102": {
+   "name": "KEY",
+   "fields": [
+    {
+     "name": "char",
+     "code": "c",
+     "n": -1
+    }
+   ]
+  },
+  "120": {
+   "name": "PE_SURF",
+   "fields": [
+    {
+     "name": "node_id",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "attributes_groups",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "geometric_owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "sense",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "type",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "data",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "tf",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "internal_geom",
+     "code": "p",
+     "n": -1
+    }
+   ]
+  },
+  "121": {
+   "name": "INT_PE_DATA",
+   "fields": [
+    {
+     "name": "geom_type",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "real_array",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "int_array",
+     "code": "p",
+     "n": 0
+    }
+   ]
+  },
+  "122": {
+   "name": "EXT_PE_DATA",
+   "fields": [
+    {
+     "name": "key",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "real_array",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "int_array",
+     "code": "p",
+     "n": 0
+    }
+   ]
+  },
+  "124": {
+   "name": "B_SURFACE",
+   "fields": [
+    {
+     "name": "node_id",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "attributes_groups",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "geometric_owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "sense",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "nurbs",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "data",
+     "code": "p",
+     "n": 0
+    }
+   ]
+  },
+  "125": {
+   "name": "SURFACE_DATA",
+   "fields": [
+    {
+     "name": "original_uint",
+     "code": "i",
+     "n": 0
+    },
+    {
+     "name": "original_vint",
+     "code": "i",
+     "n": 0
+    },
+    {
+     "name": "extended_uint",
+     "code": "i",
+     "n": 0
+    },
+    {
+     "name": "extended_vint",
+     "code": "i",
+     "n": 0
+    },
+    {
+     "name": "self_int",
+     "code": "u",
+     "n": 0
+    },
+    {
+     "name": "original_u_start",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "original_u_end",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "original_v_start",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "original_v_end",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "extended_u_start",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "extended_u_end",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "extended_v_start",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "extended_v_end",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "analytic_form_type",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "swept_form_type",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "spun_form_type",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "blend_form_type",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "analytic_form",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "swept_form",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "spun_form",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "blend_form",
+     "code": "p",
+     "n": 0
+    }
+   ]
+  },
+  "126": {
+   "name": "NURBS_SURF",
+   "fields": [
+    {
+     "name": "u_periodic",
+     "code": "l",
+     "n": 0
+    },
+    {
+     "name": "v_periodic",
+     "code": "l",
+     "n": 0
+    },
+    {
+     "name": "u_degree",
+     "code": "n",
+     "n": 0
+    },
+    {
+     "name": "v_degree",
+     "code": "n",
+     "n": 0
+    },
+    {
+     "name": "n_u_vertices",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "n_v_vertices",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "u_knot_type",
+     "code": "u",
+     "n": 0
+    },
+    {
+     "name": "v_knot_type",
+     "code": "u",
+     "n": 0
+    },
+    {
+     "name": "n_u_knots",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "n_v_knots",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "rational",
+     "code": "l",
+     "n": 0
+    },
+    {
+     "name": "u_closed",
+     "code": "l",
+     "n": 0
+    },
+    {
+     "name": "v_closed",
+     "code": "l",
+     "n": 0
+    },
+    {
+     "name": "surface_form",
+     "code": "u",
+     "n": 0
+    },
+    {
+     "name": "vertex_dim",
+     "code": "n",
+     "n": 0
+    },
+    {
+     "name": "bspline_vertices",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "u_knot_mult",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "v_knot_mult",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "u_knots",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "v_knots",
+     "code": "p",
+     "n": 0
+    }
+   ]
+  },
+  "127": {
+   "name": "KNOT_MULT",
+   "fields": [
+    {
+     "name": "mult",
+     "code": "n",
+     "n": -1
+    }
+   ]
+  },
+  "128": {
+   "name": "KNOT_SET",
+   "fields": [
+    {
+     "name": "knots",
+     "code": "f",
+     "n": -1
+    }
+   ]
+  },
+  "130": {
+   "name": "PE_CURVE",
+   "fields": [
+    {
+     "name": "node_id",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "attributes_groups",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "geometric_owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "sense",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "type",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "data",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "tf",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "internal_geom",
+     "code": "p",
+     "n": -1
+    }
+   ]
+  },
+  "133": {
+   "name": "TRIMMED_CURVE",
+   "fields": [
+    {
+     "name": "node_id",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "attributes_groups",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "geometric_owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "sense",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "basis_curve",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "point_1",
+     "code": "v",
+     "n": 0
+    },
+    {
+     "name": "point_2",
+     "code": "v",
+     "n": 0
+    },
+    {
+     "name": "parm_1",
+     "code": "f",
+     "n": 0
+    },
+    {
+     "name": "parm_2",
+     "code": "f",
+     "n": 0
+    }
+   ]
+  },
+  "134": {
+   "name": "B_CURVE",
+   "fields": [
+    {
+     "name": "node_id",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "attributes_groups",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "geometric_owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "sense",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "nurbs",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "data",
+     "code": "p",
+     "n": 0
+    }
+   ]
+  },
+  "135": {
+   "name": "CURVE_DATA",
+   "fields": [
+    {
+     "name": "self_int",
+     "code": "u",
+     "n": 0
+    },
+    {
+     "name": "analytic_form",
+     "code": "p",
+     "n": 0
+    }
+   ]
+  },
+  "136": {
+   "name": "NURBS_CURVE",
+   "fields": [
+    {
+     "name": "degree",
+     "code": "n",
+     "n": 0
+    },
+    {
+     "name": "n_vertices",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "vertex_dim",
+     "code": "n",
+     "n": 0
+    },
+    {
+     "name": "n_knots",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "knot_type",
+     "code": "u",
+     "n": 0
+    },
+    {
+     "name": "periodic",
+     "code": "l",
+     "n": 0
+    },
+    {
+     "name": "closed",
+     "code": "l",
+     "n": 0
+    },
+    {
+     "name": "rational",
+     "code": "l",
+     "n": 0
+    },
+    {
+     "name": "curve_form",
+     "code": "u",
+     "n": 0
+    },
+    {
+     "name": "bspline_vertices",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "knot_mult",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "knots",
+     "code": "p",
+     "n": 0
+    }
+   ]
+  },
+  "137": {
+   "name": "SP_CURVE",
+   "fields": [
+    {
+     "name": "node_id",
+     "code": "d",
+     "n": 0
+    },
+    {
+     "name": "attributes_groups",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "geometric_owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "sense",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "surface",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "b_curve",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "original",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "tolerance_to_original",
+     "code": "f",
+     "n": 0
+    }
+   ]
+  },
+  "141": {
+   "name": "GEOMETRIC_OWNER",
+   "fields": [
+    {
+     "name": "owner",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "next",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "previous",
+     "code": "p",
+     "n": 0
+    },
+    {
+     "name": "shared_geometry",
+     "code": "p",
+     "n": 0
+    }
+   ]
+  },
+  "163": {
+   "name": "HELIX_CU_FORM",
+   "fields": [
+    {
+     "name": "axis_pt",
+     "code": "v",
+     "n": 0
+    },
+    {
+     "name": "axis_dir",
+     "code": "v",
+     "n": 0
+    },
+    {
+     "name": "point",
+     "code": "v",
+     "n": 0
+    },
+    {
+     "name": "hand",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "turns",
+     "code": "i",
+     "n": 0
+    },
+    {
+     "name": "pitch",
+     "code": "f",
+     "n": 0
+    },
+    {
+     "name": "tol",
+     "code": "f",
+     "n": 0
+    }
+   ]
+  },
+  "184": {
+   "name": "HELIX_SU_FORM",
+   "fields": [
+    {
+     "name": "axis_pt",
+     "code": "v",
+     "n": 0
+    },
+    {
+     "name": "axis_dir",
+     "code": "v",
+     "n": 0
+    },
+    {
+     "name": "hand",
+     "code": "c",
+     "n": 0
+    },
+    {
+     "name": "turns",
+     "code": "i",
+     "n": 0
+    },
+    {
+     "name": "pitch",
+     "code": "f",
+     "n": 0
+    },
+    {
+     "name": "gap",
+     "code": "f",
+     "n": 0
+    },
+    {
+     "name": "tol",
+     "code": "f",
+     "n": 0
+    }
+   ]
+  }
+ }
+}

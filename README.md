@@ -52,6 +52,45 @@ are no sessions. A tool that fails returns `isError`; an unknown tool returns
 `set_render` `render` (returns a preview) `save_blend` `open_blend`
 `run_python` `batch`
 
+## SolidWorks / Parasolid without SolidWorks
+
+These tools read the solid body inside a `.sldprt` and write a STEP file.
+
+```bash
+python3 -I tools/sw_partition.py PART.sldprt OUT/           # -> OUT/PART.x_b + OUT/PART.preview.png
+XT_TOOLS=$PWD/tools/xt_read.py XT_IN=OUT/PART.x_b XT_OUT=OUT/PART.step \
+  ~/opt/freecad/FreeCAD -c "exec(open('$PWD/tools/xt_to_step.py').read())"   # prints XT_REPORT {...}
+```
+
+- **`sw_partition.py`**: a `.sldprt` is an OLE container. The body is the stream
+  `Contents/Config-0-Partition`: a short header, then a deflated Parasolid
+  neutral-binary transmit file.
+- **`xt_read.py`**: a full neutral-binary reader. It walks every node, applies
+  the file's embedded schema edits to base schema 13006, and stops with the byte
+  offset on any desync, so it never guesses.
+- **`xt_base_schema.json`**: built by `xt_schema.py` from
+  `docs/Parasolid-XT-Format-Reference-2006.pdf`. It carries two hand-checked
+  corrections for errors in that document's structs (BODY `nom_geom_state`, EDGE
+  `next_on_curve`).
+- **`xt_to_step.py`** (runs inside FreeCAD):
+  - Builds each edge once, so its faces share it.
+  - Plain bends, holes and countersinks become ruled faces between their two rails.
+  - Any other face (relief-notched bends, NURBS patches) is cut from its true surface, then `validate()`d to get its pcurves.
+  - The faces are sewn, made into a solid, checked, and exported as STEP and BREP.
+- Rules learned from real files, all recorded in the code:
+  - A trimmed circle spans the interval between `parm_1` and `parm_2`. A decreasing pair does not wrap.
+  - SP-curves are evaluated in Parasolid's own surface parametrisation.
+  - NURBS surface pole order isn't stated in the reference, so it's chosen per surface by fitting the edge vertices.
+  - A Parasolid cone opens against its axis.
+- **`xb_probe.py`, `xb_points.py`**: the first empirical probes, kept because they
+  find node layouts in files whose schema isn't known yet.
+- **Proven on** six sample parts, 2012 SolidWorks, Parasolid 24.0:
+  - Five bodies come out valid and closed.
+  - `part E` comes out closed with no OpenCascade check errors, but `isValid()` is false.
+  - Shapes match the SolidWorks previews, and sizes match the vertex scan.
+- **Not handled yet:** assemblies (`.sldasm` placement), and bodies that are only
+  in pre-2000 `.prt` files.
+
 ## Tests
 
 `python3 tests/test_protocol.py` checks the protocol core against a fake app:
