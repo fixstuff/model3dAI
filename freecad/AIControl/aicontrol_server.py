@@ -341,17 +341,22 @@ def t_interf(a):
     skip = set(a.get("ignore_groups") or [])
     objs = [o for o in objs if not (skip & set(_groups_of(d, o)))]
     minv = float(a.get("min_volume", 0.01))
-    hits, checked = [], 0
+    hits, checked, skipped = [], 0, []
     for i in range(len(objs)):
         for j in range(i + 1, len(objs)):
             A, B = objs[i], objs[j]
             if not A.Shape.BoundBox.intersect(B.Shape.BoundBox):
                 continue
             checked += 1
-            v = A.Shape.common(B.Shape).Volume
+            try:
+                v = A.Shape.common(B.Shape).Volume
+            except Exception as e:  # an open shell has no volume to intersect
+                skipped.append({"a": A.Label, "b": B.Label, "why": str(e)[:60]})
+                continue
             if v > minv:
                 hits.append({"a": A.Label, "b": B.Label, "overlap_mm3": round(v, 2)})
-    return {"solids": len(objs), "pairs_tested": checked, "interferences": hits, "clean": not hits}
+    return {"solids": len(objs), "pairs_tested": checked, "interferences": hits,
+            "pairs_skipped": len(skipped), "skipped": skipped[:20], "clean": not hits and not skipped}
 
 
 @tool(TOOLS, "clearance", "Minimum distance (mm) between two objects; 0 if they touch or overlap.",

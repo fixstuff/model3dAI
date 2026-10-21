@@ -88,6 +88,10 @@ def main():
             fl.insert(k + 1, field)
     insert_after("BODY", "body_type", {"name": "nom_geom_state", "code": "u", "n": 0})
     insert_after("EDGE", "curve", {"name": "next_on_curve", "code": "p", "n": 0})
+    #  ELLIPSE (p.31): every curve/surface has sense (char) after geometric_owner; the
+    #               ELLIPSE struct's line is lost in the PDF text. Verified on part B's bytes:
+    #               ...geometric_owner 00 01, then 2b ('+'), then the centre vector.
+    insert_after("ELLIPSE", "geometric_owner", {"name": "sense", "code": "c", "n": 0})
     schema = {}
     for name, num in sorted(types.items(), key=lambda t: t[1]):
         schema[num] = {"name": name, "fields": structs.get(name)}

@@ -119,6 +119,32 @@ class Builder:
             return Part.LineSegment(S, E).toShape()
         if c["name"] == "CIRCLE":
             return self.circle_edge(c, S, E, sense == "+")
+        if c["name"] == "INTERSECTION":
+            return self.intersection_edge(c, S, E, sense)
+        if c["name"] == "B_CURVE":
+            g = self.bcurve(cidx)
+            if S is None or E is None:
+                return g.toShape()
+            a, b = g.parameter(S), g.parameter(E)
+            if sense != "+":
+                a, b = b, a
+            if b <= a and g.isPeriodic():
+                b += g.LastParameter - g.FirstParameter
+            if b <= a:
+                a, b = b, a
+            return g.toShape(a, b)
+        if c["name"] == "ELLIPSE":
+            el = Part.Ellipse(V(c["centre"]), c["major_radius"] * MM, c["minor_radius"] * MM)
+            el.Axis = App.Vector(*c["normal"])
+            el.XAxis = App.Vector(*c["x_axis"])
+            if S is None or E is None:
+                return el.toShape()
+            a, b = el.parameter(S), el.parameter(E)
+            if sense != "+":
+                a, b = b, a
+            while b <= a + 1e-12:
+                b += 2 * math.pi
+            return Part.ArcOfEllipse(el, a, b).toShape()
         if c["name"] == "TRIMMED_CURVE":
             basis = self.N[c["basis_curve"]]
             if basis["name"] == "CIRCLE" and c["parm_1"] is not None and c["parm_2"] is not None:
@@ -133,6 +159,27 @@ class Builder:
                 return Part.ArcOfCircle(circ, a, b).toShape()
             return self.curve_edge(c["basis_curve"], S, E, c["sense"])
         raise NotImplementedError(f"edge curve type {c['name']}")
+
+    def intersection_edge(self, c, S, E, sense):
+        """An intersection curve's chart is an ordered run of points along it (reference
+        p.42-44); the edge is the stretch between its vertices, in the curve's direction
+        for sense '+', against it for '-', wrapping if the curve is closed."""
+        pts = [V(h) for h in self.N[c["chart"]]["Hvec"] if h]
+        if S is None or E is None:
+            return Part.BSplineCurve(pts + [pts[0]]).toShape() if len(pts) > 2 else None
+        near = lambda q: min(range(len(pts)), key=lambda k: (pts[k] - q).Length)
+        i, j = near(S), near(E)
+        if sense == "+":
+            run = pts[i:j + 1] if i <= j else pts[i:] + pts[:j + 1]
+        else:
+            run = pts[j:i + 1][::-1] if j <= i else (pts[:i + 1][::-1] + pts[j:][::-1])
+        run = [q for q in run if (q - S).Length > 1e-6 and (q - E).Length > 1e-6]
+        run = [S] + run + [E]
+        if len(run) == 2:
+            return Part.LineSegment(S, E).toShape()
+        bs = Part.BSplineCurve()
+        bs.interpolate(run)
+        return bs.toShape()
 
     def tolerant_edge(self, e, S, E):
         """No edge curve: the fins carry trimmed SP-curves. Use the 3D chord through the
@@ -219,6 +266,27 @@ class Builder:
                   f"sense={c['sense'] if c else '-'} start={S} end={E}")
         return sh
 
+    def curve_geom(self, cidx):
+        """The full curve as FreeCAD geometry (no trimming) — a swept surface's section."""
+        c = self.N[cidx]
+        t = c["name"]
+        if t == "LINE":
+            return Part.Line(V(c["pvec"]), V(c["pvec"]) + App.Vector(*c["direction"]))
+        if t == "CIRCLE":
+            g = Part.Circle(V(c["centre"]), App.Vector(*c["normal"]), c["radius"] * MM)
+            g.XAxis = App.Vector(*c["x_axis"])
+            return g
+        if t == "ELLIPSE":
+            g = Part.Ellipse(V(c["centre"]), c["major_radius"] * MM, c["minor_radius"] * MM)
+            g.Axis = App.Vector(*c["normal"])
+            g.XAxis = App.Vector(*c["x_axis"])
+            return g
+        if t == "B_CURVE":
+            return self.bcurve(cidx)
+        if t == "TRIMMED_CURVE":
+            return self.curve_geom(c["basis_curve"])
+        raise NotImplementedError(f"section curve {t}")
+
     # ---- NURBS ----------------------------------------------------------------
     def knots(self, mult_idx, knot_idx):
         return list(self.N[knot_idx]["knots"]), [int(m) for m in self.N[mult_idx]["mult"]]
@@ -268,6 +336,16 @@ class Builder:
             return c
         if t == "B_SURFACE":
             return self.bsurface(sidx, self.bs_order.get(sidx, False))
+        if t == "SWEPT_SURF":
+            # R(u, v) = C(u) + vD: the section curve pushed along a straight direction
+            return Part.SurfaceOfExtrusion(self.curve_geom(s["section"]), App.Vector(*s["sweep"]))
+        if t == "TORUS":
+            g = Part.Toroid()
+            g.Center = V(s["centre"])
+            g.Axis = App.Vector(*s["axis"])
+            g.MajorRadius = s["major_radius"] * MM
+            g.MinorRadius = s["minor_radius"] * MM
+            return g
         raise NotImplementedError(f"surface {t}")
 
     def bsurface(self, sidx, v_major):
@@ -309,11 +387,29 @@ class Builder:
                 fseen.add(fi)
                 fins.append(self.N[fi])
                 fi = self.N[fi]["forward"]
-            out.append([self.edge(fn["edge"]) for fn in fins])
+            # a fin with no edge marks a lone vertex in the loop (a cone's apex): no boundary
+            es = [self.edge(fn["edge"]) for fn in fins if fn["edge"]]
+            if es:
+                out.append(es)
             li = lp["next"]
         return out
 
     def face(self, fidx):
+        try:
+            return self.face_exact(fidx)
+        except Exception as err:
+            # last resort: a surface fitted to the face's exact boundary — approximate inside
+            # the boundary, so every use is reported
+            es = [e for es in self.loops(self.N[fidx]) for e in es]
+            w = Part.Wire(Part.__sortEdges__(es))
+            ff = Part.makeFilledFace(w.Edges)
+            if ff.isNull() or ff.Area <= 0:
+                raise
+            self.notes.append(f"face {fidx} ({self.N[self.N[fidx]['surface']]['name']}) FILLED, not exact: "
+                              f"{str(err)[:60]}")
+            return ff.Faces[0]
+
+    def face_exact(self, fidx):
         f = self.N[fidx]
         surf = self.surface(f["surface"])
         wires = [Part.Wire(Part.__sortEdges__(es)) for es in self.loops(f)]
@@ -326,7 +422,10 @@ class Builder:
             # bends, holes and countersinks: bounded by exactly two arcs/circles on the axis
             curved = [e for w in wires for e in w.Edges if not isinstance(e.Curve, Part.Line)]
             rails = group_rails(curved, surf.Axis, surf.Center)
-            if len(rails) == 2:
+            # ruled only between two WHOLE circles (a plain hole or countersink), where the
+            # shared seam angle makes it exact; partial arcs are cut from the true surface,
+            # because a ruled face between arcs can join the wrong ends and twist
+            if len(rails) == 2 and all(r.isClosed() for r in rails):
                 face = ruled(*rails)
                 if face is not None and face.isValid() and face.Area > 0:
                     return face
@@ -348,7 +447,8 @@ class Builder:
             if n["name"] == "FACE":
                 try:
                     fc = self.face(i)
-                    faces.append(fc)
+                    # a face maker can hand back several faces in a compound: keep them all
+                    faces.extend(fc.Faces if fc.ShapeType != "Face" else [fc])
                     if os.environ.get("XT_DIAG"):
                         bb = fc.BoundBox
                         print(f"XT_FACE {i} {self.N[n['surface']]['name']} loops={len(fc.Wires)} "
@@ -356,9 +456,10 @@ class Builder:
                               f"valid={fc.isValid()}")
                 except Exception as e:
                     failed.append((i, self.N[n["surface"]]["name"], str(e)[:120]))
-        shell = Part.Shell(faces)
-        sewn = shell.copy()
-        sewn.sewShape()
+        # sew the loose faces (a pre-built Shell does not re-sew: measured on part F, whose
+        # 303 faces close from a compound and stay open from a shell)
+        sewn = Part.Compound(faces).copy()
+        sewn.sewShape(1e-3)  # mm: far below any real feature, above float noise between faces
         solid = None
         shells = sewn.Shells
         if shells:
