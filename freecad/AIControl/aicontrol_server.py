@@ -179,7 +179,9 @@ PLACE_PROPS = {
 @tool(TOOLS, "status", "FreeCAD version, open documents, the active one and its object count.")
 def t_status(a):
     return {"freecad": ".".join(App.Version()[:3]), "server": VERSION, "port": PORT,
-            "documents": [{"name": d.Name, "label": d.Label, "file": d.FileName, "objects": len(d.Objects)}
+            "pid": os.getpid(),
+            "documents": [{"name": d.Name, "label": d.Label, "file": d.FileName, "objects": len(d.Objects),
+                           "unsaved": bool(getattr(Gui.getDocument(d.Name), "Modified", False))}
                           for d in App.listDocuments().values()],
             "active": App.ActiveDocument.Name if App.ActiveDocument else None}
 
@@ -362,6 +364,15 @@ def t_clear(a):
             "points": [[round(x, 2) for x in p] for p in pts[0]] if pts else None}
 
 
+def _settle(seconds=0.15):
+    """Run the GUI event loop briefly so pending camera changes finish."""
+    import time
+    end = time.monotonic() + seconds
+    while time.monotonic() < end:
+        Gui.updateGui()
+        time.sleep(0.01)
+
+
 VIEWS = {"iso": "viewIsometric", "front": "viewFront", "rear": "viewRear", "top": "viewTop",
          "bottom": "viewBottom", "left": "viewLeft", "right": "viewRight", "axo": "viewAxonometric"}
 
@@ -394,13 +405,27 @@ def t_shot(a):
             if vo and o.Name not in keep and vo.Visibility and o.TypeId != "App::DocumentObjectGroup":
                 vo.Visibility = False
                 hidden.append(vo)
+    # a view change animates and saveImage catches it mid-turn; the switch that
+    # stops it is the user preference, so turn it off for the shot and put it back
+    nav = App.ParamGet("User parameter:BaseApp/Preferences/View")
+    anim = nav.GetBool("UseNavigationAnimations", True)
+    nav.SetBool("UseNavigationAnimations", False)
+    Gui.updateGui()  # the preference lands on the next event pass, not at SetBool
+    view.stopAnimating()
     try:
-        getattr(view, VIEWS.get(a.get("view", "iso"), "viewIsometric"))()
+        # right after a build the new document's view is still settling and the first
+        # view change lands part-way; setting it twice from a settled pose is exact
+        for _ in range(2):
+            _settle()
+            getattr(view, VIEWS.get(a.get("view", "iso"), "viewIsometric"))()
+            _settle()
         if a.get("fit", True):
             view.fitAll()
+            _settle()
         path = a.get("path") or os.path.join(tempfile.gettempdir(), "freecad_mcp_shot.png")
         view.saveImage(path, int(a.get("width", 1280)), int(a.get("height", 900)), a.get("background", "White"))
     finally:
+        nav.SetBool("UseNavigationAnimations", anim)
         for vo in hidden:
             vo.Visibility = True
     with open(path, "rb") as f:

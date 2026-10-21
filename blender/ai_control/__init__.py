@@ -75,7 +75,7 @@ def _color(c, alpha=1.0):
 
 
 def _bbox_world(objs):
-    pts = [o.matrix_world @ Vector(c) for o in objs if o.type == "MESH" for c in o.bound_box]
+    pts = [o.matrix_world @ Vector(c) for o in objs if o.type in ("MESH", "FONT") for c in o.bound_box]
     if not pts:
         raise ToolError("no mesh objects")
     lo = Vector([min(p[i] for p in pts) for i in range(3)])
@@ -256,7 +256,7 @@ def t_cam(a):
     else:
         cam.data.type = "PERSP"
     if a.get("frame"):
-        lo, hi = _bbox_world([o for o in bpy.data.objects if o.type == "MESH" and o.name != "Floor"])
+        lo, hi = _bbox_world([o for o in bpy.data.objects if o.type in ("MESH", "FONT") and o.name != "Floor"])
         c = (lo + hi) / 2
         r = (hi - lo).length / 2
         d = _vec(a.get("direction", [1, -1.2, 0.8]), "direction").normalized()
