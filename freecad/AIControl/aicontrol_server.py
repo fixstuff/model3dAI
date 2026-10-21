@@ -348,6 +348,12 @@ def t_interf(a):
             if not A.Shape.BoundBox.intersect(B.Shape.BoundBox):
                 continue
             checked += 1
+            # OpenCascade can SEGFAULT intersecting an open shell (2026-10-20: FreeCAD died mid-check);
+            # only intersect two valid closed solids, report every other pair as not checked
+            if not all(s.isValid() and s.ShapeType in ("Solid", "CompSolid", "Compound") and
+                       all(sh.isClosed() for sh in s.Shells) and s.Volume > 0 for s in (A.Shape, B.Shape)):
+                skipped.append({"a": A.Label, "b": B.Label, "why": "not a valid closed solid - not intersected"})
+                continue
             try:
                 v = A.Shape.common(B.Shape).Volume
             except Exception as e:  # an open shell has no volume to intersect
