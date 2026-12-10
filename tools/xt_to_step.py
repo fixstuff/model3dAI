@@ -1,7 +1,8 @@
 """Turn a Parasolid neutral-binary body into a FreeCAD solid and a STEP file.
 
 Runs inside FreeCAD (it needs Part):
-  XT_IN=part.bin XT_OUT=part.step ~/opt/freecad/FreeCAD -c "exec(open('tools/xt_to_step.py').read())"
+  XT_IN=part.bin XT_OUT=part.step /path/to/FreeCAD -c "exec(open('tools/xt_to_step.py').read())"
+where /path/to/FreeCAD is the FreeCAD executable (or AppImage) of your FreeCAD install.
 
 Geometry and topology come from xt_read.py; the rules are the XT Format Reference's:
   * an edge runs from edge->fin->other->vertex to edge->fin->vertex (edge->fin is the

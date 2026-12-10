@@ -5,6 +5,8 @@
   python3 tools/restart_freecad.py --force        # restart anyway (unsaved work is LOST)
   python3 tools/restart_freecad.py --clean-stale  # only archive dead instances' recovery folders
 
+FreeCAD is relaunched from $FREECAD_BIN, or ~/opt/freecad/FreeCAD when that is unset.
+
 Why this exists (2026-10-20): killing the AppImage's AppRun leaves the real `freecad`
 process alive, so each "restart" opened another window and the oldest instance kept
 the port — new code never loaded. Processes are found by EXACT name, never by a
@@ -32,7 +34,7 @@ from mcp_client import call  # noqa: E402
 
 PORT = int(os.environ.get("FREECAD_MCP_PORT", "8396"))
 URL = f"http://127.0.0.1:{PORT}/mcp"
-APP = os.path.expanduser("~/opt/freecad/FreeCAD")
+APP = os.environ.get("FREECAD_BIN") or os.path.expanduser("~/opt/freecad/FreeCAD")
 NAMES = {"freecad", "FreeCAD", "AppRun"}
 LOG = os.path.join(os.environ.get("TMPDIR", "/tmp"), "freecad_mcp.log")
 

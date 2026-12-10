@@ -124,9 +124,10 @@ add-on is enabled.
 `python3 tools/restart_freecad.py` closes saved documents over the channel,
 stops FreeCAD and starts it again. It refuses while a document has unsaved
 changes unless you pass `--force` (that check needs the server to answer).
-It relaunches `~/opt/freecad/FreeCAD`, which is hardcoded, and it stops every
-process named `freecad`, `FreeCAD` or `AppRun`, so any other running AppImage
-is stopped too. Read it before using it on your machine.
+It relaunches the FreeCAD named by the `FREECAD_BIN` environment variable
+(default `~/opt/freecad/FreeCAD`), and it stops every process named `freecad`,
+`FreeCAD` or `AppRun`, so any other running AppImage is stopped too. Read it
+before using it on your machine.
 
 ## Enabling the MCP server and ports
 

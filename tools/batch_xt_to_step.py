@@ -1,6 +1,8 @@
 """Convert every Parasolid body in a folder to STEP, in ONE FreeCAD session.
 
-  XT_DIR=dir/with/x_b XT_OUT_DIR=out ~/opt/freecad/FreeCAD -c "exec(open('tools/batch_xt_to_step.py').read())"
+  XT_DIR=dir/with/x_b XT_OUT_DIR=out /path/to/FreeCAD -c "exec(open('tools/batch_xt_to_step.py').read())"
+
+where /path/to/FreeCAD is the FreeCAD executable (or AppImage) of your FreeCAD install.
 
 Writes OUT/NAME.step + NAME.brep for each body and OUT/report.json (one row per part:
 faces built/in file, valid, closed, volume, bbox in inches, notes, or the error).
