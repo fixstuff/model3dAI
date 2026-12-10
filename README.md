@@ -68,8 +68,10 @@ XT_TOOLS=$PWD/tools/xt_read.py XT_IN=OUT/PART.x_b XT_OUT=OUT/PART.step \
 - **`xt_read.py`**: a full neutral-binary reader. It walks every node, applies
   the file's embedded schema edits to base schema 13006, and stops with the byte
   offset on any desync, so it never guesses.
-- **`xt_base_schema.json`**: built by `xt_schema.py` from
-  `docs/Parasolid-XT-Format-Reference-2006.pdf`. It carries two hand-checked
+- **`xt_base_schema.json`**: built by `xt_schema.py` from the text of the
+  publicly archived Parasolid XT Format Reference (2006), which is not
+  redistributed here (`xt_schema.py` takes your own `pdftotext` output of it).
+  It carries two hand-checked
   corrections for errors in that document's structs (BODY `nom_geom_state`, EDGE
   `next_on_curve`).
 - **`xt_to_step.py`** (runs inside FreeCAD):
