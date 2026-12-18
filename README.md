@@ -1,5 +1,9 @@
 # model3dAI
 
+> **Shared as-is.** This is published so the work stays available to anyone who
+> finds it useful. It is not actively maintained: issues and pull requests may go
+> unanswered, and it comes with no warranty (see the license).
+
 MCP add-ons for [FreeCAD](https://www.freecad.org) and
 [Blender](https://www.blender.org): each one runs an MCP
 ([Model Context Protocol](https://modelcontextprotocol.io)) server inside the
