@@ -272,6 +272,10 @@ XT_TOOLS=$PWD/tools/xt_read.py XT_IN=OUT/PART.x_b XT_OUT=OUT/PART.step \
 application: tools, errors, notifications, and that the work runs on the
 main thread.
 
+## Authors
+
+James Belcher ([fixstuff](https://github.com/fixstuff)), with Claude (Anthropic).
+
 ## License
 
 GPL-3.0-or-later. See [LICENSE](LICENSE).

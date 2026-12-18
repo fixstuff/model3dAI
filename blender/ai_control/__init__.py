@@ -8,7 +8,7 @@ picture cannot drift from the model; this server sets materials, lights, camera,
 
 bl_info = {
     "name": "AI Control (MCP server)",
-    "author": "model3dAI contributors",
+    "author": "James Belcher (fixstuff), Claude (Anthropic)",
     "version": (0, 1, 0),
     "blender": (4, 2, 0),
     "category": "System",
