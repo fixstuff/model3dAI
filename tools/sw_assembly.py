@@ -10,8 +10,8 @@ instance) carrying swTransform — 16 numbers, a 4x4 matrix in ROW-vector form:
 
     p_parent = p_local . R + t      R = rows 1-3 (first 3 of each), t = row 4
 
-Confirmed on part C: the lens plate's thickness lands at y 2.36..4.72 mm, on top of the
-enclosure, and the assembly's own swBoundingBox tops out at y 4.7244 mm.
+Checked on a sample assembly: a part placed on top of another lands at the right height,
+and the assembly's own swBoundingBox agrees with the composed transforms.
 Sub-assemblies are followed recursively (their file found by name under SEARCH_DIR) and
 their transforms composed. Output: one row per PART instance with its global 4x4 in
 column-vector form (FreeCAD's convention), translation in mm, plus each model's own
